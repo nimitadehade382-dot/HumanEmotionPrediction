@@ -12,8 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Pre-download DeepFace emotion weights at build time
-RUN python -c "from deepface import DeepFace; DeepFace.build_model('Emotion')"
+# Pre-download DeepFace emotion weights at build time (corrected)
+RUN python -c "from deepface import DeepFace; DeepFace.build_model(task='facial_attribute', model_name='Emotion')"
 
 # Render provides $PORT; default to 8000 for local Docker
 ENV PORT=8000
