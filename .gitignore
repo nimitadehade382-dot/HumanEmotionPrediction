@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+venv/
+emotion_env/
+.venv/
+*.jpg
+*.jpeg
+*.png
+!sample.jpg
+.DS_Store
+.streamlit/
