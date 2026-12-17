@@ -15,6 +15,8 @@ COPY . .
 # Pre-download DeepFace emotion weights at build time
 RUN python -c "from deepface import DeepFace; DeepFace.build_model('Emotion')"
 
+# Render provides $PORT; default to 8000 for local Docker
+ENV PORT=8000
 EXPOSE 8000
 
-CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:8000", "--timeout", "120", "app_flask:app"]
+CMD ["sh", "-c", "gunicorn -w 2 -b 0.0.0.0:${PORT} --timeout 120 app_flask:app"]
